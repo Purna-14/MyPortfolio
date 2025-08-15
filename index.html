@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purna Chandra Muduli | Portfolio</title>
+    <style>
+        ..btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(37, 117, 252, .4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(37, 117, 252, .6);
+        }
+
+        .btn-ghost {
+            background: linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .12));
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .btn-ghost:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(106, 17, 203, .3);
+        }
+
+        /* ---------- Base / Reset ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg1: #0d1117;
+            --bg2: #161b22;
+            --accent: #58a6ff;
+            --accent2: #ff7b72;
+            --text: #c9d1d9;
+            --muted: #8b949e;
+            --glass: rgba(255, 255, 255, .06);
+            --glass-strong: rgba(255, 255, 255, .1);
+        }
+
+        html,
+        body {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+            background: radial-gradient(1200px 1200px at 10% 10%, rgba(88, 166, 255, .15), transparent 40%),
+                radial-gradient(900px 900px at 90% 20%, rgba(255, 123, 114, .12), transparent 45%),
+                linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* ---------- Layout Utilities ---------- */
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 18px auto;
+            transition: transform .35s ease, box-shadow .35s ease, background .35s ease;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+        }
+
+        .section:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, .08);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+        }
+
+        h2.section-title {
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--accent2);
+            padding-left: 10px;
+            letter-spacing: .3px;
+        }
+
+        /* ---------- Header / Hero ---------- */
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(13, 17, 23, .45);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #1f6feb);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(31, 111, 235, .45);
+        }
+
+        nav.primary {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: .88rem;
+            font-weight: 600;
+        }
+
+        nav.primary a {
+            position: relative;
+            padding: 6px 10px;
+            color: var(--text);
+            background: rgba(255, 255, 255, .05);
+            border-radius: 6px;
+            transition: transform .25s ease, background .25s ease;
+        }
+
+        nav.primary a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            height: 2px;
+            width: 0;
+            background: var(--accent);
+            transition: width .25s ease;
+        }
+
+        nav.primary a:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, .1);
+        }
+
+        nav.primary a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 20px;
+            align-items: center;
+            padding: 26px 0 18px;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+
+        .headline {
+            margin-top: 6px;
+            color: var(--accent2);
+            font-weight: 700;
+            height: 28px;
+            overflow: hidden;
+            border-right: .12em solid var(--accent2);
+            white-space: nowrap;
+        }
+
+        @keyframes typing {
+            from {
+                width: 0
+            }
+
+            to {
+                width: 100%
+            }
+        }
+
+        .typing {
+            display: inline-block;
+            animation: typing 4.2s steps(36, end) infinite alternate;
+        }
+
+        .contact-row {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .cta-row {
+            margin-top: 12px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #238636, #2ea043);
+            color: #fff;
+            box-shadow: 0 10px 24px rgba(46, 160, 67, .35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, .06);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, .1);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, .12);
+            transform: translateY(-2px);
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 22px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 12px 26px rgba(88, 166, 255, .35);
+            transition: transform .5s ease;
+        }
+
+        .avatar:hover {
+            transform: rotateY(10deg) scale(1.05);
+        }
+
+        /* ---------- Grids / Cards ---------- */
+        .grid {
+            display: grid;
+            gap: 14px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .06);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 10px;
+            padding: 14px;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(88, 166, 255, .25);
+        }
+
+        ul {
+            padding-left: 18px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        /* ---------- Footer ---------- */
+        footer.site-footer {
+            margin: 26px 0 30px;
+            background: rgba(13, 17, 23, .45);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 -8px 24px rgba(0, 0, 0, .35);
+        }
+
+        .footer-inner {
+            padding: 16px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .cta-row {
+                justify-content: center;
+            }
+
+            .brand {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ======= Header / Hero ======= -->
+    <header class="site-header">
+        <div class="container navbar">
+            <div class="brand"><span class="brand-badge">PM</span> <span>Purna&nbsp;Chandra&nbsp;Muduli</span></div>
+            <nav class="primary">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+        <div class="container hero" id="about">
+            <div>
+                <h1>Hi, I'm Purna 👋</h1>
+                <div class="headline"><span class="typing">Senior Software Engineer · Java Developer</span></div>
+                <p class="muted" style="margin-top:10px; max-width: 60ch;">
+                    Backend Java developer with ~3.11 years
+                </p>
+                <div class="contact-row">📍 Hyderabad, India · 📞 +91&nbsp;8480674076 · 📧 <a
+                        href="mailto:purnachandram2000@gmail.com">purnachandram2000@gmail.com</a></div>
+                <div class="cta-row">
+                    <a class="btn btn-primary" href="Resume_PurnaChandra_javaDeveloper.pdf" download>📄 Download
+                        Resume</a>
+                    <a class="btn btn-ghost" href="#contact">✉️ Contact Me</a>
+                </div>
+            </div>
+            <div style="display:grid; place-items:center;">
+                <img src="profile.jpg" alt="Purna Chandra Muduli" class="avatar" />
+            </div>
+        </div>
+    </header>
+
+    <!-- ======= Skills ======= -->
+    <section class="section container" id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="grid">
+            <div class="card"><strong>Languages</strong><br />Core Java, Java 8, J2EE</div>
+            <div class="card"><strong>Frameworks & Libraries</strong><br />Spring Boot, Spring Security, Hibernate,
+                Spring Data JPA, JWT, JUnit 5, Mockito, Spring Actuator</div>
+            <div class="card"><strong>APIs & Microservices</strong><br />RESTful APIs, Swagger, Postman, Custom
+                Exception Handling, Redis, RabbitMQ</div>
+            <div class="card"><strong>DevOps & Tools</strong><br />Maven, Gradle, Git, GitLab, GitLab CI/CD, JFrog,
+                Snyk, Docker, Kubernetes</div>
+            <div class="card"><strong>Cloud & Monitoring</strong><br />AWS (EC2, RDS, S3), Spring Actuator, Grafana,
+                Splunk</div>
+            <div class="card"><strong>Databases</strong><br />MySQL, PostgreSQL</div>
+            <div class="card"><strong>Key Concepts</strong><br />Multithreading, JVM Internals, Collections, OOP, Design
+                Patterns, Problem Solving</div>
+        </div>
+    </section>
+
+    <!-- ======= Experience ======= -->
+    <section class="section container" id="experience">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="card">
+            <h3>Capgemini Service India · Senior Software Engineer <span class="muted">(Oct 2023 – Present)</span></h3>
+            <ul>
+                <li>Contributed to a scalable insurance platform for policy issuance, claims, and customer services;
+                    focused on secure, cloud‑native microservices.</li>
+                <li>Developed high‑volume microservices with Java 8, Spring Boot, Hibernate; improved performance and
+                    fault tolerance.</li>
+                <li>Built secure REST APIs with Spring Security & JWT (vehicle address modules); enabled RBAC and safe
+                    data transmission.</li>
+                <li>Tuned Oracle transactions and introduced async processing to remove queue delays and bottlenecks.
+                </li>
+                <li>Added health checks via Spring Actuator; integrated Grafana for pod CPU, uptime, and failure‑rate
+                    dashboards.</li>
+                <li>Automated batch jobs using internal CAS services for real‑time table replication and data
+                    consistency.</li>
+                <li>Used Splunk for log aggregation/root‑cause analysis; accelerated incident resolution and proactive
+                    monitoring.</li>
+                <li>Fixed Snyk vulnerabilities by upgrading dependencies and enforcing secure coding; deployed via JFrog
+                    pipelines.</li>
+                <li>Refactored tests with JUnit5/Mockito; achieved 90%+ coverage on core modules.</li>
+                <li>Contributing to ROSA (OpenShift on AWS) migration; re‑architecting services for scalability and cost
+                    optimisation.</li>
+                <li>Worked closely with DevOps/QA/client engineering in Agile sprints for smooth CI/CD and fast
+                    releases.</li>
+            </ul>
+            <p style="margin-top:8px;"><strong>Key achievements:</strong> 40% faster deployments (GitLab CI/K8s
+                rollouts), 80% monolith → microservices migration, 25% API latency improvement via caching & DB
+                optimisations.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+            <h3>Capgemini Service India · Software Engineer <span class="muted">(Oct 2021 – Mar 2023)</span></h3>
+            <ul>
+                <li>Designed a high‑throughput orchestration API layer for CREATE/UPDATE workflows across multiple RDBMS
+                    instances.</li>
+                <li>Strengthened testing with JUnit5/Mockito, adding concurrency logic and robust exception handling.
+                </li>
+                <li>Modelled & optimised relational schemas for scalable queries and consistent data across services.
+                </li>
+                <li>Produced architecture diagrams, flowcharts, and documentation to streamline collaboration.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ======= Projects ======= -->
+    <section class="section container" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>Health Management System · Capgemini</h4>
+                <ul>
+                    <li>Java, J2EE, Spring Boot microservices deployed on AWS with Docker & Kubernetes for HA and
+                        scalability.</li>
+                    <li>Auto‑scaling, rollouts/rollbacks, replica monitoring; PostgreSQL for user, booking, and
+                        availability data.</li>
+                    <li>Local deployment via Apache Tomcat for seamless UAT and environment replication.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Leave Management System · Capgemini</h4>
+                <ul>
+                    <li>IBM BPM based workflow automation for end‑to‑end employee leave requests and approvals.</li>
+                    <li>Embedded business rules, SLA/escalations, task assignments, and UI forms within BPM.</li>
+                    <li>Improved approval cycle time and transparency by refining workflows with stakeholders.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= Education & Certifications ======= -->
+    <section class="section container" id="education">
+        <h2 class="section-title">Education & Certifications</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>DRIEMS Engineering College, Odisha</h4>
+                <p><strong>B.Tech · Computer Science</strong> · CGPA 8.52 · 2017–2021</p>
+            </div>
+            <div class="card">
+                <h4>Certifications</h4>
+                <ul>
+                    <li>AWS Associate Cloud Developer (Sep 2022)</li>
+                    <li>Google Associate Cloud Developer (Aug 2022)</li>
+                    <li>Ocean Java Developer – Capgemini (May 2023)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= Contact ======= -->
+    <section class="section container" id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="muted">For opportunities or collaboration, drop a message or email me directly.</p>
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="mailto:purnachandram145@gmail.com">Email Me</a>
+            <a class="btn btn-ghost" href="Resume_PurnaChandra_javaDeveloper.pdf" download>📄 Download Full Resume</a>
+        </div>
+    </section>
+
+    <!-- ======= Footer ======= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            © 2025 Purna Chandra Muduli · Built with HTML & CSS · Hosted on GitHub Pages
+        </div>
+    </footer>
+
+</body>
+
+</html>
